@@ -1,0 +1,32 @@
+###############################################################################
+# Netlify deployment configuration · ZhiQing PreFounder
+# Next.js 14 (App Router) + Server Components + API Routes
+###############################################################################
+
+[build]
+  command  = "npm run build"
+  publish  = ".next"
+
+[build.environment]
+  NODE_VERSION    = "20"
+  NPM_FLAGS       = "--no-audit --no-fund"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# Official Next.js runtime for Netlify (handles SSR / ISR / API routes)
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Long-lived caching for hashed Next.js static assets
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Hardening headers (mirrors vercel.json)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options        = "DENY"
+    Referrer-Policy        = "strict-origin-when-cross-origin"
+    Permissions-Policy     = "camera=(), microphone=(), geolocation=()"
