@@ -15,3 +15,10 @@ prod*.log
 install.log
 
 .vercel
+
+# Local Netlify folder
+.netlify
+
+.netlify
+.netlify-create.log
+
